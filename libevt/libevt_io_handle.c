@@ -219,6 +219,17 @@ int libevt_io_handle_read_records(
 
 		return( -1 );
 	}
+	if( last_record_offset == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid last record offset.",
+		 function );
+
+		return( -1 );
+	}
 	if( ( (off64_t) first_record_offset < (off64_t) sizeof( evt_file_header_t ) )
 	 || ( (size64_t) first_record_offset >= io_handle->file_size ) )
 	{
@@ -230,17 +241,6 @@ int libevt_io_handle_read_records(
 		 function );
 
 		goto on_error;
-	}
-	if( last_record_offset == NULL )
-	{
-		libcerror_error_set(
-		 error,
-		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
-		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
-		 "%s: invalid last record offset.",
-		 function );
-
-		return( -1 );
 	}
 	file_offset = (off64_t) first_record_offset;
 

@@ -1450,6 +1450,395 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libevt_file_is_corrupted function
+ * Returns 1 if successful or 0 if not
+ */
+int evt_test_file_is_corrupted(
+     libevt_file_t *file )
+{
+	libcerror_error_t *error = NULL;
+	int result               = 0;
+
+	/* Test regular cases
+	 */
+	result = libevt_file_is_corrupted(
+	          file,
+	          &error );
+
+	EVT_TEST_ASSERT_NOT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libevt_file_is_corrupted(
+	          NULL,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libevt_file_get_format_version function
+ * Returns 1 if successful or 0 if not
+ */
+int evt_test_file_get_format_version(
+     libevt_file_t *file )
+{
+	libcerror_error_t *error                = NULL;
+	uint32_t major_format_version           = 0;
+	uint32_t minor_format_version           = 0;
+	int result                              = 0;
+
+	/* Test regular cases
+	 */
+	result = libevt_file_get_format_version(
+	          file,
+	          &major_format_version,
+	          &minor_format_version,
+	          &error );
+
+	EVT_TEST_ASSERT_NOT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libevt_file_get_format_version(
+	          NULL,
+	          &major_format_version,
+	          &minor_format_version,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libevt_file_get_format_version(
+	          file,
+	          NULL,
+	          &minor_format_version,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libevt_file_get_format_version(
+	          file,
+	          &major_format_version,
+	          NULL,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libevt_file_get_version function
+ * Returns 1 if successful or 0 if not
+ */
+int evt_test_file_get_version(
+     libevt_file_t *file )
+{
+	libcerror_error_t *error       = NULL;
+	uint32_t major_version         = 0;
+	uint32_t minor_version         = 0;
+	int result                     = 0;
+
+	/* Test regular cases
+	 */
+	result = libevt_file_get_version(
+	          file,
+	          &major_version,
+	          &minor_version,
+	          &error );
+
+	EVT_TEST_ASSERT_NOT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libevt_file_get_version(
+	          NULL,
+	          &major_version,
+	          &minor_version,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libevt_file_get_version(
+	          file,
+	          NULL,
+	          &minor_version,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libevt_file_get_version(
+	          file,
+	          &major_version,
+	          NULL,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libevt_file_get_record function
+ * Returns 1 if successful or 0 if not
+ */
+int evt_test_file_get_record(
+     libevt_file_t *file )
+{
+	libcerror_error_t *error = NULL;
+	libevt_record_t *record  = NULL;
+	int number_of_records    = 0;
+	int result               = 0;
+
+	/* Initialize test
+	 */
+	result = libevt_file_get_number_of_records(
+	          file,
+	          &number_of_records,
+	          &error );
+
+	EVT_TEST_ASSERT_NOT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	if( number_of_records == 0 )
+	{
+		return( 1 );
+	}
+	/* Test regular cases
+	 */
+	result = libevt_file_get_record(
+	          file,
+	          0,
+	          &record,
+	          &error );
+
+	EVT_TEST_ASSERT_NOT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "record",
+	 record );
+
+	result = libevt_record_free(
+	          &record,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libevt_file_get_record(
+	          NULL,
+	          0,
+	          &record,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "record",
+	 record );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libevt_file_get_record(
+	          file,
+	          -1,
+	          &record,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "record",
+	 record );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libevt_file_get_record(
+	          file,
+	          0,
+	          NULL,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( record != NULL )
+	{
+		libevt_record_free(
+		 &record,
+		 NULL );
+	}
+	return( 0 );
+}
+
 /* Tests the libevt_file_get_flags function
  * Returns 1 if successful or 0 if not
  */
@@ -2148,7 +2537,10 @@ int main(
 
 #endif /* defined( __GNUC__ ) && !defined( LIBEVT_DLL_IMPORT ) */
 
-		/* TODO: add tests for libevt_file_is_corrupted */
+		EVT_TEST_RUN_WITH_ARGS(
+		 "libevt_file_is_corrupted",
+		 evt_test_file_is_corrupted,
+		 file );
 
 		EVT_TEST_RUN_WITH_ARGS(
 		 "libevt_file_get_ascii_codepage",
@@ -2160,9 +2552,15 @@ int main(
 		 evt_test_file_set_ascii_codepage,
 		 file );
 
-		/* TODO: add tests for libevt_file_get_format_version */
+		EVT_TEST_RUN_WITH_ARGS(
+		 "libevt_file_get_format_version",
+		 evt_test_file_get_format_version,
+		 file );
 
-		/* TODO: add tests for libevt_file_get_version */
+		EVT_TEST_RUN_WITH_ARGS(
+		 "libevt_file_get_version",
+		 evt_test_file_get_version,
+		 file );
 
 		EVT_TEST_RUN_WITH_ARGS(
 		 "libevt_file_get_flags",
@@ -2177,6 +2575,11 @@ int main(
 		EVT_TEST_RUN_WITH_ARGS(
 		 "libevt_file_get_record_by_index",
 		 evt_test_file_get_record_by_index,
+		 file );
+
+		EVT_TEST_RUN_WITH_ARGS(
+		 "libevt_file_get_record",
+		 evt_test_file_get_record,
 		 file );
 
 		EVT_TEST_RUN_WITH_ARGS(

@@ -148,6 +148,8 @@ evt_test_file_header_LDADD = \
 
 evt_test_io_handle_SOURCES = \
 	evt_test_io_handle.c \
+	evt_test_functions.c evt_test_functions.h \
+	evt_test_libbfio.h \
 	evt_test_libcerror.h \
 	evt_test_libevt.h \
 	evt_test_macros.h \
@@ -155,6 +157,15 @@ evt_test_io_handle_SOURCES = \
 	evt_test_unused.h
 
 evt_test_io_handle_LDADD = \
+	@LIBFDATA_LIBADD@ \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
 	../libevt/libevt.la \
 	@LIBCERROR_LIBADD@
 

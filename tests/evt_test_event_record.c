@@ -569,11 +569,161 @@ int evt_test_event_record_read_data(
 	libcerror_error_free(
 	 &error );
 
-	/* TODO test error case where user security identifier offset and size are out of bounds */
+	/* Test error case where user security identifier offset is out of bounds
+	 */
+	byte_stream_copy_from_uint32_little_endian(
+	 &( evt_test_event_record_data1[ 40 ] ),
+	 4 );
 
-	/* TODO test error case where strings offset and size are out of bounds */
+	byte_stream_copy_from_uint32_little_endian(
+	 &( evt_test_event_record_data1[ 44 ] ),
+	 0 );
 
-	/* TODO test error case where data offset and size are out of bounds */
+	result = libevt_event_record_read_data(
+	          event_record,
+	          evt_test_event_record_data1,
+	          144,
+	          &error );
+
+	byte_stream_copy_from_uint32_little_endian(
+	 &( evt_test_event_record_data1[ 40 ] ),
+	 0 );
+
+	byte_stream_copy_from_uint32_little_endian(
+	 &( evt_test_event_record_data1[ 44 ] ),
+	 0 );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test error case where user security identifier size is out of bounds
+	 */
+	byte_stream_copy_from_uint32_little_endian(
+	 &( evt_test_event_record_data1[ 40 ] ),
+	 64 );
+
+	byte_stream_copy_from_uint32_little_endian(
+	 &( evt_test_event_record_data1[ 44 ] ),
+	 104 );
+
+	result = libevt_event_record_read_data(
+	          event_record,
+	          evt_test_event_record_data1,
+	          144,
+	          &error );
+
+	byte_stream_copy_from_uint32_little_endian(
+	 &( evt_test_event_record_data1[ 40 ] ),
+	 0 );
+
+	byte_stream_copy_from_uint32_little_endian(
+	 &( evt_test_event_record_data1[ 44 ] ),
+	 0 );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test error case where event strings offset is out of bounds
+	 */
+	byte_stream_copy_from_uint32_little_endian(
+	 &( evt_test_event_record_data1[ 36 ] ),
+	 0 );
+
+	result = libevt_event_record_read_data(
+	          event_record,
+	          evt_test_event_record_data1,
+	          144,
+	          &error );
+
+	byte_stream_copy_from_uint32_little_endian(
+	 &( evt_test_event_record_data1[ 36 ] ),
+	 104 );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test error case where event data offset is out of bounds
+	 */
+	byte_stream_copy_from_uint32_little_endian(
+	 &( evt_test_event_record_data1[ 52 ] ),
+	 100 );
+
+	result = libevt_event_record_read_data(
+	          event_record,
+	          evt_test_event_record_data1,
+	          144,
+	          &error );
+
+	byte_stream_copy_from_uint32_little_endian(
+	 &( evt_test_event_record_data1[ 52 ] ),
+	 132 );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test error case where event data size is out of bounds
+	 */
+	byte_stream_copy_from_uint32_little_endian(
+	 &( evt_test_event_record_data1[ 48 ] ),
+	 256 );
+
+	result = libevt_event_record_read_data(
+	          event_record,
+	          evt_test_event_record_data1,
+	          144,
+	          &error );
+
+	byte_stream_copy_from_uint32_little_endian(
+	 &( evt_test_event_record_data1[ 48 ] ),
+	 4 );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	/* Clean up
 	 */

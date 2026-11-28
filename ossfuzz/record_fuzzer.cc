@@ -375,7 +375,7 @@ int LLVMFuzzerTestOneInput(
 	          file,
 	          &number_of_records,
 	          NULL );
-       
+
 	if( ( result == 1 )
 	 && ( number_of_records > 0 ) )
 	{
