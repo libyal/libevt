@@ -1903,7 +1903,7 @@ int libevt_event_record_get_utf8_string(
      size_t utf8_string_size,
      libcerror_error_t **error )
 {
-	static char *function = "libevt_values_record_get_utf8_string";
+	static char *function = "libevt_event_record_get_utf8_string";
 
 	if( event_record == NULL )
 	{
@@ -1989,7 +1989,7 @@ int libevt_event_record_get_utf16_string(
      size_t utf16_string_size,
      libcerror_error_t **error )
 {
-	static char *function = "libevt_values_record_get_utf16_string";
+	static char *function = "libevt_event_record_get_utf16_string";
 
 	if( event_record == NULL )
 	{

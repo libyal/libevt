@@ -259,7 +259,12 @@ int export_handle_initialize(
 		 "%s: unable to clear export handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *export_handle );
+
+		*export_handle = NULL;
+
+		return( -1 );
 	}
 	if( message_handle_initialize(
 	     &( ( *export_handle )->message_handle ),
@@ -538,6 +543,17 @@ int export_handle_set_ascii_codepage(
 
 		return( -1 );
 	}
+	if( string == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid string.",
+		 function );
+
+		return( -1 );
+	}
 	feature_flags = LIBCLOCALE_CODEPAGE_FEATURE_FLAG_HAVE_KOI8
 	              | LIBCLOCALE_CODEPAGE_FEATURE_FLAG_HAVE_WINDOWS;
 
@@ -609,6 +625,17 @@ int export_handle_set_preferred_language_identifier(
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
 		 "%s: invalid export handle.",
+		 function );
+
+		return( -1 );
+	}
+	if( string == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid string.",
 		 function );
 
 		return( -1 );
@@ -1048,7 +1075,7 @@ int export_handle_posix_time_value_fprint(
 	system_character_t date_time_string[ 32 ];
 
 	libfdatetime_posix_time_t *posix_time = NULL;
-	static char *function                 = "export_handle_posix_time_fprint";
+	static char *function                 = "export_handle_posix_time_value_fprint";
 	int result                            = 0;
 
 	if( export_handle == NULL )

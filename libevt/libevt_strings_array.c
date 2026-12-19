@@ -521,7 +521,7 @@ int libevt_strings_array_get_utf8_string(
      size_t utf8_string_size,
      libcerror_error_t **error )
 {
-	static char *function = "libevt_values_record_get_utf8_string";
+	static char *function = "libevt_strings_array_get_utf8_string";
 
 	if( strings_array == NULL )
 	{
@@ -655,7 +655,7 @@ int libevt_strings_array_get_utf16_string(
      size_t utf16_string_size,
      libcerror_error_t **error )
 {
-	static char *function = "libevt_values_record_get_utf16_string";
+	static char *function = "libevt_strings_array_get_utf16_string";
 
 	if( strings_array == NULL )
 	{

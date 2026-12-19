@@ -54,7 +54,9 @@ check_PROGRAMS = \
 	evt_test_record_values \
 	evt_test_strings_array \
 	evt_test_support \
+        evt_test_tools_export_handle \
         evt_test_tools_info_handle \
+        evt_test_tools_log_handle \
         evt_test_tools_message_handle \
         evt_test_tools_message_string \
         evt_test_tools_output \
@@ -242,6 +244,44 @@ evt_test_support_LDADD = \
 	../libevt/libevt.la \
 	@LIBCERROR_LIBADD@
 
+evt_test_tools_export_handle_SOURCES = \
+	../evttools/evtinput.c ../evttools/evtinput.h \
+	../evttools/export_handle.c ../evttools/export_handle.h \
+	../evttools/log_handle.c ../evttools/log_handle.h \
+	../evttools/message_handle.c ../evttools/message_handle.h \
+	../evttools/message_string.c ../evttools/message_string.h \
+	../evttools/path_handle.c ../evttools/path_handle.h \
+	../evttools/registry_file.c ../evttools/registry_file.h \
+	../evttools/resource_file.c ../evttools/resource_file.h \
+	evt_test_libcerror.h \
+	evt_test_macros.h \
+	evt_test_memory.c evt_test_memory.h \
+	evt_test_tools_export_handle.c \
+	evt_test_unused.h
+
+evt_test_tools_export_handle_LDADD = \
+	@LIBWRC_LIBADD@ \
+	@LIBREGF_LIBADD@ \
+	@LIBEXE_LIBADD@ \
+	@LIBFWEVT_LIBADD@ \
+	@LIBFVALUE_LIBADD@ \
+	@LIBFWNT_LIBADD@ \
+	@LIBFGUID_LIBADD@ \
+	@LIBFDATETIME_LIBADD@ \
+	@LIBFDATA_LIBADD@ \
+	@LIBFCACHE_LIBADD@ \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBCDIRECTORY_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libevt/libevt.la \
+	@LIBCERROR_LIBADD@
+
 evt_test_tools_info_handle_SOURCES = \
 	../evttools/evtinput.c ../evttools/evtinput.h \
 	../evttools/info_handle.c ../evttools/info_handle.h \
@@ -254,6 +294,18 @@ evt_test_tools_info_handle_SOURCES = \
 evt_test_tools_info_handle_LDADD = \
 	@LIBFDATETIME_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
+	../libevt/libevt.la \
+	@LIBCERROR_LIBADD@
+
+evt_test_tools_log_handle_SOURCES = \
+	../evttools/log_handle.c ../evttools/log_handle.h \
+	evt_test_libcerror.h \
+	evt_test_macros.h \
+	evt_test_memory.c evt_test_memory.h \
+	evt_test_tools_log_handle.c \
+	evt_test_unused.h
+
+evt_test_tools_log_handle_LDADD = \
 	../libevt/libevt.la \
 	@LIBCERROR_LIBADD@
 
@@ -500,6 +552,7 @@ CLEANFILES = \
 	$(check_AUTOTESTS) \
 	*.exe \
 	*.tmp \
+	log_handle_test.log \
 	notify_stream.log \
 	test_inputs_*.at
 

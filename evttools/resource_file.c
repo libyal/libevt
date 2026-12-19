@@ -2242,7 +2242,7 @@ int resource_file_get_event(
      libfwevt_event_t **event,
      libcerror_error_t **error )
 {
-	static char *function = "resource_file_get_event_message_identifier";
+	static char *function = "resource_file_get_event";
 	int result            = 0;
 
 	if( resource_file == NULL )
