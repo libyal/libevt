@@ -79,7 +79,7 @@ int libevt_event_record_initialize(
 		 "%s: unable to create event record.",
 		 function );
 
-		goto on_error;
+		return( -1 );
 	}
 	if( memory_set(
 	     *event_record,
@@ -93,19 +93,14 @@ int libevt_event_record_initialize(
 		 "%s: unable to clear event record.",
 		 function );
 
-		goto on_error;
-	}
-	return( 1 );
-
-on_error:
-	if( *event_record != NULL )
-	{
 		memory_free(
 		 *event_record );
 
 		*event_record = NULL;
+
+		return( -1 );
 	}
-	return( -1 );
+	return( 1 );
 }
 
 /* Frees a event record
@@ -665,7 +660,8 @@ int libevt_event_record_read_data(
 		}
 		event_record->computer_name_size = computer_name_size;
 	}
-/* TODO use dtFabric condition rules to generate code below */
+	/* TODO use dtFabric condition rules to generate code below
+	 */
 
 	if( user_security_identifier_size != 0 )
 	{

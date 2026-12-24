@@ -26,8 +26,8 @@
 
 #include "evtinput.h"
 #include "evttools_libcerror.h"
-#include "evttools_libcnotify.h"
 #include "evttools_libclocale.h"
+#include "evttools_libcnotify.h"
 #include "evttools_libevt.h"
 #include "evttools_libfdatetime.h"
 #include "evttools_unused.h"
@@ -1128,18 +1128,18 @@ int export_handle_posix_time_value_fprint(
 		}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libfdatetime_posix_time_copy_to_utf16_string(
-			  posix_time,
-			  (uint16_t *) date_time_string,
-			  32,
-			  LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME,
-			  error );
+		          posix_time,
+		          (uint16_t *) date_time_string,
+		          32,
+		          LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME,
+		          error );
 #else
 		result = libfdatetime_posix_time_copy_to_utf8_string(
-			  posix_time,
-			  (uint8_t *) date_time_string,
-			  32,
-			  LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME,
-			  error );
+		          posix_time,
+		          (uint8_t *) date_time_string,
+		          32,
+		          LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME,
+		          error );
 #endif
 		if( result != 1 )
 		{
@@ -1261,12 +1261,12 @@ int export_handle_export_record_event_category(
 			 message_filename );
 
 			result = message_handle_get_message_string(
-				  export_handle->message_handle,
-				  message_filename,
-				  message_filename_size - 1,
-				  (uint32_t) event_category,
-				  &message_string,
-				  error );
+			          export_handle->message_handle,
+			          message_filename,
+			          message_filename_size - 1,
+			          (uint32_t) event_category,
+			          &message_string,
+			          error );
 
 			if( result == -1 )
 			{
@@ -1393,12 +1393,12 @@ int export_handle_export_record_event_message(
 		 message_filename );
 
 		result = message_handle_get_message_string(
-			  export_handle->message_handle,
-			  message_filename,
-			  message_filename_size - 1,
-			  event_identifier,
-			  &message_string,
-			  error );
+		          export_handle->message_handle,
+		          message_filename,
+		          message_filename_size - 1,
+		          event_identifier,
+		          &message_string,
+		          error );
 
 		if( result == -1 )
 		{
@@ -1480,16 +1480,16 @@ int export_handle_export_record_event_message(
 
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libevt_record_get_utf16_string_size(
-			  record,
-			  value_string_index,
-			  &value_string_size,
-			  error );
+		          record,
+		          value_string_index,
+		          &value_string_size,
+		          error );
 #else
 		result = libevt_record_get_utf8_string_size(
-			  record,
-			  value_string_index,
-			  &value_string_size,
-			  error );
+		          record,
+		          value_string_index,
+		          &value_string_size,
+		          error );
 #endif
 		if( result != 1 )
 		{
@@ -1506,7 +1506,7 @@ int export_handle_export_record_event_message(
 		if( value_string_size > 0 )
 		{
 			value_string = system_string_allocate(
-					value_string_size );
+			                value_string_size );
 
 			if( value_string == NULL )
 			{
@@ -1521,18 +1521,18 @@ int export_handle_export_record_event_message(
 			}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 			result = libevt_record_get_utf16_string(
-				  record,
-				  value_string_index,
-				  (uint16_t *) value_string,
-				  value_string_size,
-				  error );
+			          record,
+			          value_string_index,
+			          (uint16_t *) value_string,
+			          value_string_size,
+			          error );
 #else
 			result = libevt_record_get_utf8_string(
-				  record,
-				  value_string_index,
-				  (uint8_t *) value_string,
-				  value_string_size,
-				  error );
+			          record,
+			          value_string_index,
+			          (uint8_t *) value_string,
+			          value_string_size,
+			          error );
 #endif
 			if( result != 1 )
 			{
@@ -2222,21 +2222,22 @@ int export_handle_print_message(
 				}
 				specifier_length += 3;
 			}
-/* TODO remove index check after user data support */
+			/* TODO remove index check after user data support
+			 */
 			if( value_string_index < number_of_strings )
 			{
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 				result = libevt_record_get_utf16_string_size(
-					  record,
-					  value_string_index,
-					  &value_string_size,
-					  error );
+				          record,
+				          value_string_index,
+				          &value_string_size,
+				          error );
 #else
 				result = libevt_record_get_utf8_string_size(
-					  record,
-					  value_string_index,
-					  &value_string_size,
-					  error );
+				          record,
+				          value_string_index,
+				          &value_string_size,
+				          error );
 #endif
 				if( result != 1 )
 				{
@@ -2253,7 +2254,7 @@ int export_handle_print_message(
 				if( value_string_size > 0 )
 				{
 					value_string = system_string_allocate(
-							value_string_size );
+					                value_string_size );
 
 					if( value_string == NULL )
 					{
@@ -2268,18 +2269,18 @@ int export_handle_print_message(
 					}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 					result = libevt_record_get_utf16_string(
-						  record,
-						  value_string_index,
-						  (uint16_t *) value_string,
-						  value_string_size,
-						  error );
+					          record,
+					          value_string_index,
+					          (uint16_t *) value_string,
+					          value_string_size,
+					          error );
 #else
 					result = libevt_record_get_utf8_string(
-						  record,
-						  value_string_index,
-						  (uint8_t *) value_string,
-						  value_string_size,
-						  error );
+					          record,
+					          value_string_index,
+					          (uint8_t *) value_string,
+					          value_string_size,
+					          error );
 #endif
 					if( result != 1 )
 					{
@@ -2431,7 +2432,8 @@ int export_handle_print_message_string(
 		if( ( string[ safe_string_index ] == (system_character_t) '%' )
 		 && ( ( string_length - safe_string_index ) >= 2 ) )
 		{
-			/* Ignore %r = cariage return */
+			/* Ignore %r = carriage return
+			 */
 			if( string[ safe_string_index + 1 ] == (system_character_t) 'r' )
 			{
 				safe_string_index += 2;
@@ -2458,7 +2460,8 @@ int export_handle_print_message_string(
 
 				continue;
 			}
-			/* Replace %b = <space> */
+			/* Replace %b = <space>
+			 */
 			if( string[ safe_string_index + 1 ] == (system_character_t) 'b' )
 			{
 				safe_last_character = (system_character_t) ' ';
@@ -2472,7 +2475,8 @@ int export_handle_print_message_string(
 
 				continue;
 			}
-			/* Replace %n = <new line> */
+			/* Replace %n = <new line>
+			 */
 			if( string[ safe_string_index + 1 ] == (system_character_t) 'n' )
 			{
 				if( safe_last_character != (system_character_t) '\n' )
@@ -2488,7 +2492,8 @@ int export_handle_print_message_string(
 
 				continue;
 			}
-			/* Replace %t = <tab> */
+			/* Replace %t = <tab>
+			 */
 			if( string[ safe_string_index + 1 ] == (system_character_t) 't' )
 			{
 				safe_last_character = (system_character_t) '\t';
@@ -2506,12 +2511,14 @@ int export_handle_print_message_string(
 		}
 		if( string[ safe_string_index ] == (system_character_t) '\r' )
 		{
-			/* Ignore \r characters */
+			/* Ignore \r characters
+			 */
 		}
 		else if( ( string[ safe_string_index ] == (system_character_t) '\n' )
 		      && ( safe_last_character == (system_character_t) '\n' ) )
 		{
-			/* Ignore multiple \n characters */
+			/* Ignore multiple \n characters
+			 */
 		}
 		else
 		{
@@ -2666,12 +2673,12 @@ int export_handle_print_value_string(
 				parameter_identifier += character_value;
 			}
 			result = message_handle_get_message_string(
-				  export_handle->message_handle,
-				  parameter_filename,
-				  parameter_filename_length,
-				  (uint32_t) parameter_identifier,
-				  &parameter_string,
-				  error );
+			          export_handle->message_handle,
+			          parameter_filename,
+			          parameter_filename_length,
+			          (uint32_t) parameter_identifier,
+			          &parameter_string,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3019,10 +3026,10 @@ int export_handle_export_file(
 	if( export_handle->export_mode != EXPORT_MODE_RECOVERED )
 	{
 		result_records = export_handle_export_records(
-				  export_handle,
-				  export_handle->input_file,
-				  log_handle,
-				  error );
+		                  export_handle,
+		                  export_handle->input_file,
+		                  log_handle,
+		                  error );
 
 		if( result_records == -1 )
 		{
@@ -3039,10 +3046,10 @@ int export_handle_export_file(
 	if( export_handle->export_mode != EXPORT_MODE_ITEMS )
 	{
 		result_recovered_records = export_handle_export_recovered_records(
-					    export_handle,
-					    export_handle->input_file,
-					    log_handle,
-					    error );
+		                            export_handle,
+		                            export_handle->input_file,
+		                            log_handle,
+		                            error );
 
 		if( result_recovered_records == -1 )
 		{

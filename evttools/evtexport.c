@@ -46,8 +46,8 @@
 #include "evttools_libclocale.h"
 #include "evttools_libcnotify.h"
 #include "evttools_libevt.h"
-#include "evttools_signal.h"
 #include "evttools_output.h"
+#include "evttools_signal.h"
 #include "evttools_unused.h"
 #include "export_handle.h"
 #include "log_handle.h"
@@ -368,9 +368,9 @@ int main( int argc, char * const argv[] )
 	if( option_export_mode != NULL )
 	{
 		result = export_handle_set_export_mode(
-			  evtexport_export_handle,
-			  option_export_mode,
-			  &error );
+		          evtexport_export_handle,
+		          option_export_mode,
+		          &error );
 
 		if( result == -1 )
 		{
@@ -391,9 +391,9 @@ int main( int argc, char * const argv[] )
 	 || ( result == 0 ) )
 	{
 		result = export_handle_set_event_log_type_from_filename(
-			  evtexport_export_handle,
-			  source,
-			  &error );
+		          evtexport_export_handle,
+		          source,
+		          &error );
 
 		if( result == -1 )
 		{

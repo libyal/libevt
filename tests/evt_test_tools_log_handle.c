@@ -42,14 +42,14 @@
 int evt_test_tools_log_handle_initialize(
       void )
 {
-	libcerror_error_t *error    = NULL;
-	log_handle_t *log_handle    = NULL;
-	int result                  = 0;
+	libcerror_error_t *error        = NULL;
+	log_handle_t *log_handle        = NULL;
+	int result                      = 0;
 
 #if defined( HAVE_EVT_TEST_MEMORY )
-	int number_of_malloc_fail_tests   = 1;
-	int number_of_memset_fail_tests   = 1;
-	int test_number                   = 0;
+	int number_of_malloc_fail_tests = 1;
+	int number_of_memset_fail_tests = 1;
+	int test_number                 = 0;
 #endif
 
 	/* Test regular cases

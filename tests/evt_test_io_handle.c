@@ -21,6 +21,7 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <types.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
@@ -37,6 +38,7 @@
 
 #include "../libevt/libevt_definitions.h"
 #include "../libevt/libevt_io_handle.h"
+#include "../libevt/libevt_record_values.h"
 
 /* Test data containing the file header, an event record and an end-of-file record
  */
@@ -426,13 +428,13 @@ on_error:
 int evt_test_io_handle_read_records(
      void )
 {
-	libcerror_error_t *error        = NULL;
-	libevt_io_handle_t *io_handle   = NULL;
-	libfdata_list_t *records_list   = NULL;
 	libbfio_handle_t *file_io_handle = NULL;
-	off64_t last_record_offset      = 0;
-	int number_of_elements = 0;
-	int result                  = 0;
+	libcerror_error_t *error         = NULL;
+	libevt_io_handle_t *io_handle    = NULL;
+	libfdata_list_t *records_list    = NULL;
+	off64_t last_record_offset       = 0;
+	int number_of_elements           = 0;
+	int result                       = 0;
 
 	/* Test error cases
 	 */
@@ -746,12 +748,12 @@ on_error:
 int evt_test_io_handle_end_of_file_record_scan(
      void )
 {
-	libcerror_error_t *error        = NULL;
-	libevt_io_handle_t *io_handle   = NULL;
 	libbfio_handle_t *file_io_handle = NULL;
-	uint32_t first_record_offset    = 48;
-	uint32_t end_of_file_offset     = 48;
-	int result                  = 0;
+	libcerror_error_t *error         = NULL;
+	libevt_io_handle_t *io_handle    = NULL;
+	uint32_t end_of_file_offset      = 48;
+	uint32_t first_record_offset     = 48;
+	int result                       = 0;
 
 	/* Test error cases
 	 */
@@ -954,12 +956,12 @@ on_error:
 int evt_test_io_handle_event_record_scan(
      void )
 {
-	libcerror_error_t *error        = NULL;
-	libevt_io_handle_t *io_handle   = NULL;
+	libbfio_handle_t *file_io_handle        = NULL;
+	libcerror_error_t *error                = NULL;
+	libevt_io_handle_t *io_handle           = NULL;
 	libfdata_list_t *recovered_records_list = NULL;
-	libbfio_handle_t *file_io_handle = NULL;
-	int number_of_elements = 0;
-	int result                  = 0;
+	int number_of_elements                  = 0;
+	int result                              = 0;
 
 	/* Test error cases
 	 */
@@ -1176,13 +1178,13 @@ on_error:
 int evt_test_io_handle_recover_records(
      void )
 {
-	libcerror_error_t *error        = NULL;
-	libevt_io_handle_t *io_handle   = NULL;
-	libfdata_list_t *records_list   = NULL;
+	libbfio_handle_t *file_io_handle        = NULL;
+	libcerror_error_t *error                = NULL;
+	libevt_io_handle_t *io_handle           = NULL;
+	libfdata_list_t *records_list           = NULL;
 	libfdata_list_t *recovered_records_list = NULL;
-	libbfio_handle_t *file_io_handle = NULL;
-	int number_of_elements = 0;
-	int result                  = 0;
+	int number_of_elements                  = 0;
+	int result                              = 0;
 
 	/* Initialize test handles
 	 */
@@ -1490,6 +1492,607 @@ on_error:
 	return( 0 );
 }
 
+/* Tests extra io_handle and record_values_read_file_io_handle edge cases
+ * Returns 1 if successful or 0 if not
+ */
+int evt_test_io_handle_extra_cases(
+     void )
+{
+	uint8_t large_buffer[ 4300 ];
+	uint8_t short_buffer[ 16 ] = {
+		0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+	libbfio_handle_t *file_io_handle        = NULL;
+	libcerror_error_t *error                = NULL;
+	libevt_io_handle_t *io_handle           = NULL;
+	libevt_record_values_t *record_values   = NULL;
+	libfdata_list_t *records_list           = NULL;
+	libfdata_list_t *recovered_records_list = NULL;
+	off64_t file_offset                     = 0;
+	off64_t last_record_offset              = 0;
+	ssize_t read_count                      = 0;
+	uint32_t end_of_file_offset             = 0;
+	uint32_t first_record_offset            = 0;
+	uint8_t has_wrapped                     = 0;
+	int result                              = 0;
+
+#if defined( HAVE_EVT_TEST_MEMORY )
+	int test_number                         = 0;
+#endif
+
+	if( memory_set(
+	     large_buffer,
+	     0,
+	     sizeof( large_buffer ) ) == NULL )
+	{
+		goto on_error;
+	}
+	/* Place partial EOF signatures (1, 2, and 3 dwords) to exercise scan state resets
+	 */
+	large_buffer[ 64 ] = 0x11;
+	large_buffer[ 65 ] = 0x11;
+	large_buffer[ 66 ] = 0x11;
+	large_buffer[ 67 ] = 0x11;
+
+	large_buffer[ 80 ] = 0x11;
+	large_buffer[ 81 ] = 0x11;
+	large_buffer[ 82 ] = 0x11;
+	large_buffer[ 83 ] = 0x11;
+	large_buffer[ 84 ] = 0x22;
+	large_buffer[ 85 ] = 0x22;
+	large_buffer[ 86 ] = 0x22;
+	large_buffer[ 87 ] = 0x22;
+
+	large_buffer[ 96 ]  = 0x11;
+	large_buffer[ 97 ]  = 0x11;
+	large_buffer[ 98 ]  = 0x11;
+	large_buffer[ 99 ]  = 0x11;
+	large_buffer[ 100 ] = 0x22;
+	large_buffer[ 101 ] = 0x22;
+	large_buffer[ 102 ] = 0x22;
+	large_buffer[ 103 ] = 0x22;
+	large_buffer[ 104 ] = 0x33;
+	large_buffer[ 105 ] = 0x33;
+	large_buffer[ 106 ] = 0x33;
+	large_buffer[ 107 ] = 0x33;
+
+	result = libevt_io_handle_initialize(
+	          &io_handle,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test end_of_file_record_scan on > 4096-byte buffer with partial signatures
+	 */
+	io_handle->file_size = sizeof( large_buffer );
+
+	result = evt_test_open_file_io_handle(
+	          &file_io_handle,
+	          large_buffer,
+	          sizeof( large_buffer ),
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libevt_io_handle_end_of_file_record_scan(
+	          io_handle,
+	          file_io_handle,
+	          &first_record_offset,
+	          &end_of_file_offset,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test end_of_file_record_scan with file_size larger than buffer (read failure)
+	 */
+	io_handle->file_size = sizeof( large_buffer ) + 1024;
+
+	result = libevt_io_handle_end_of_file_record_scan(
+	          io_handle,
+	          file_io_handle,
+	          &first_record_offset,
+	          &end_of_file_offset,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test event_record_scan with read failure
+	 */
+	result = libfdata_list_initialize(
+	          &recovered_records_list,
+	          (intptr_t *) io_handle,
+	          NULL,
+	          NULL,
+	          (int (*)(intptr_t *, intptr_t *, libfdata_list_element_t *, libfdata_cache_t *, int, off64_t, size64_t, uint32_t, uint8_t, libcerror_error_t **)) &libevt_record_values_read_element_data,
+	          NULL,
+	          LIBFDATA_DATA_HANDLE_FLAG_NON_MANAGED,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libevt_io_handle_event_record_scan(
+	          io_handle,
+	          file_io_handle,
+	          48,
+	          sizeof( large_buffer ) + 1024,
+	          recovered_records_list,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_EVT_TEST_MEMORY )
+
+	/* Test malloc failures in end_of_file_record_scan and event_record_scan
+	 */
+	io_handle->file_size = sizeof( large_buffer );
+
+	evt_test_malloc_attempts_before_fail = 0;
+
+	result = libevt_io_handle_end_of_file_record_scan(
+	          io_handle,
+	          file_io_handle,
+	          &first_record_offset,
+	          &end_of_file_offset,
+	          &error );
+
+	if( evt_test_malloc_attempts_before_fail != -1 )
+	{
+		evt_test_malloc_attempts_before_fail = -1;
+	}
+	else
+	{
+		EVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		libcerror_error_free(
+		 &error );
+	}
+	evt_test_malloc_attempts_before_fail = 0;
+
+	result = libevt_io_handle_event_record_scan(
+	          io_handle,
+	          file_io_handle,
+	          48,
+	          128,
+	          recovered_records_list,
+	          &error );
+
+	if( evt_test_malloc_attempts_before_fail != -1 )
+	{
+		evt_test_malloc_attempts_before_fail = -1;
+	}
+	else
+	{
+		EVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_EVT_TEST_MEMORY ) */
+
+	result = evt_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	/* Test libevt_record_values_read_file_io_handle edge cases
+	 */
+	result = evt_test_open_file_io_handle(
+	          &file_io_handle,
+	          short_buffer,
+	          sizeof( short_buffer ),
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	io_handle->file_size = sizeof( short_buffer );
+
+	result = libevt_record_values_initialize(
+	          &record_values,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Record size < 8 (4)
+	 */
+	file_offset = 0;
+	has_wrapped = 0;
+
+	read_count = libevt_record_values_read_file_io_handle(
+	              record_values,
+	              file_io_handle,
+	              io_handle,
+	              &file_offset,
+	              &has_wrapped,
+	              0,
+	              &error );
+
+	EVT_TEST_ASSERT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Short read at end of buffer
+	 */
+	file_offset = 14;
+	has_wrapped = 0;
+
+	read_count = libevt_record_values_read_file_io_handle(
+	              record_values,
+	              file_io_handle,
+	              io_handle,
+	              &file_offset,
+	              &has_wrapped,
+	              0,
+	              &error );
+
+	EVT_TEST_ASSERT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Unsupported signature with valid record size (16)
+	 */
+	short_buffer[ 0 ] = 16;
+	file_offset       = 0;
+	has_wrapped       = 0;
+
+	read_count = libevt_record_values_read_file_io_handle(
+	              record_values,
+	              file_io_handle,
+	              io_handle,
+	              &file_offset,
+	              &has_wrapped,
+	              0,
+	              &error );
+
+	EVT_TEST_ASSERT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Record wrapping when has_wrapped is already set
+	 */
+	short_buffer[ 0 ] = 40;
+	file_offset       = 0;
+	has_wrapped       = 1;
+
+	read_count = libevt_record_values_read_file_io_handle(
+	              record_values,
+	              file_io_handle,
+	              io_handle,
+	              &file_offset,
+	              &has_wrapped,
+	              0,
+	              &error );
+
+	EVT_TEST_ASSERT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Invalid event record signature with bad data
+	 */
+	short_buffer[ 0 ] = 16;
+	short_buffer[ 4 ] = 'L';
+	short_buffer[ 5 ] = 'f';
+	short_buffer[ 6 ] = 'L';
+	short_buffer[ 7 ] = 'e';
+	file_offset       = 0;
+	has_wrapped       = 0;
+
+	read_count = libevt_record_values_read_file_io_handle(
+	              record_values,
+	              file_io_handle,
+	              io_handle,
+	              &file_offset,
+	              &has_wrapped,
+	              1,
+	              &error );
+
+	EVT_TEST_ASSERT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Invalid end-of-file record signature with truncated size
+	 */
+	short_buffer[ 4 ] = 0x11;
+	short_buffer[ 5 ] = 0x11;
+	short_buffer[ 6 ] = 0x11;
+	short_buffer[ 7 ] = 0x11;
+	file_offset       = 0;
+	has_wrapped       = 0;
+
+	read_count = libevt_record_values_read_file_io_handle(
+	              record_values,
+	              file_io_handle,
+	              io_handle,
+	              &file_offset,
+	              &has_wrapped,
+	              0,
+	              &error );
+
+	EVT_TEST_ASSERT_EQUAL_SSIZE(
+	 "read_count",
+	 read_count,
+	 (ssize_t) -1 );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_EVT_TEST_MEMORY )
+
+	/* Test malloc failure in record_values_read_file_io_handle
+	 */
+	evt_test_malloc_attempts_before_fail = 0;
+	file_offset                          = 0;
+	has_wrapped                          = 0;
+
+	read_count = libevt_record_values_read_file_io_handle(
+	              record_values,
+	              file_io_handle,
+	              io_handle,
+	              &file_offset,
+	              &has_wrapped,
+	              0,
+	              &error );
+
+	if( evt_test_malloc_attempts_before_fail != -1 )
+	{
+		evt_test_malloc_attempts_before_fail = -1;
+	}
+	else
+	{
+		EVT_TEST_ASSERT_EQUAL_SSIZE(
+		 "read_count",
+		 read_count,
+		 (ssize_t) -1 );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_EVT_TEST_MEMORY ) */
+
+	result = libevt_record_values_free(
+	          &record_values,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = evt_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	/* Test read_records error path on bad record + malloc fail
+	 */
+	result = libfdata_list_initialize(
+	          &records_list,
+	          (intptr_t *) io_handle,
+	          NULL,
+	          NULL,
+	          (int (*)(intptr_t *, intptr_t *, libfdata_list_element_t *, libfdata_cache_t *, int, off64_t, size64_t, uint32_t, uint8_t, libcerror_error_t **)) &libevt_record_values_read_element_data,
+	          NULL,
+	          LIBFDATA_DATA_HANDLE_FLAG_NON_MANAGED,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = evt_test_open_file_io_handle(
+	          &file_io_handle,
+	          evt_test_io_handle_data1,
+	          sizeof( evt_test_io_handle_data1 ),
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	io_handle->file_size = sizeof( evt_test_io_handle_data1 );
+
+	/* Corrupt offset (offset 228 has 4 bytes left -> read_count == -1)
+	 */
+	result = libevt_io_handle_read_records(
+	          io_handle,
+	          file_io_handle,
+	          228,
+	          192,
+	          records_list,
+	          &last_record_offset,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_EVT_TEST_MEMORY )
+
+	for( test_number = 0;
+	     test_number < 4;
+	     test_number++ )
+	{
+		evt_test_malloc_attempts_before_fail = test_number;
+
+		result = libevt_io_handle_read_records(
+		          io_handle,
+		          file_io_handle,
+		          48,
+		          192,
+		          records_list,
+		          &last_record_offset,
+		          &error );
+
+		if( evt_test_malloc_attempts_before_fail != -1 )
+		{
+			evt_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			EVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			libcerror_error_free(
+			 &error );
+		}
+		libfdata_list_empty(
+		 records_list,
+		 NULL );
+	}
+#endif /* defined( HAVE_EVT_TEST_MEMORY ) */
+
+	result = evt_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libfdata_list_free(
+	          &records_list,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libfdata_list_free(
+	          &recovered_records_list,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libevt_io_handle_free(
+	          &io_handle,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( record_values != NULL )
+	{
+		libevt_record_values_free(
+		 &record_values,
+		 NULL );
+	}
+	if( file_io_handle != NULL )
+	{
+		libbfio_handle_free(
+		 &file_io_handle,
+		 NULL );
+	}
+	if( records_list != NULL )
+	{
+		libfdata_list_free(
+		 &records_list,
+		 NULL );
+	}
+	if( recovered_records_list != NULL )
+	{
+		libfdata_list_free(
+		 &recovered_records_list,
+		 NULL );
+	}
+	if( io_handle != NULL )
+	{
+		libevt_io_handle_free(
+		 &io_handle,
+		 NULL );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBEVT_DLL_IMPORT ) */
 
 /* The main program
@@ -1537,6 +2140,10 @@ int main(
 	 "libevt_io_handle_recover_records",
 	 evt_test_io_handle_recover_records );
 
+	EVT_TEST_RUN(
+	 "libevt_io_handle_extra_cases",
+	 evt_test_io_handle_extra_cases );
+
 #endif /* defined( __GNUC__ ) && !defined( LIBEVT_DLL_IMPORT ) */
 
 	return( EXIT_SUCCESS );
@@ -1546,6 +2153,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBEVT_DLL_IMPORT ) */
+#endif
 }
 

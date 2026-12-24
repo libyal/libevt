@@ -1,6 +1,6 @@
 # Tests tools functions and types.
 
-$ToolsTests = "info_handle message_handle message_string output path_handle registry_file resource_file signal"
+$ToolsTests = "evtinput getopt info_handle message_handle message_string output path_handle registry_file resource_file signal"
 $OptionSets = "" -split " "
 
 . .\test_functions.ps1

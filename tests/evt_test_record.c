@@ -96,9 +96,9 @@ on_error:
 int evt_test_record_initialize(
      libevt_record_values_t *record_values )
 {
-	libcerror_error_t *error = NULL;
-	libevt_record_t *record  = NULL;
-	int result               = 0;
+	libcerror_error_t *error        = NULL;
+	libevt_record_t *record         = NULL;
+	int result                      = 0;
 
 #if defined( HAVE_EVT_TEST_MEMORY )
 	int number_of_malloc_fail_tests = 1;
@@ -1079,9 +1079,9 @@ on_error:
 int evt_test_record_get_utf16_source_name_size(
      libevt_record_t *record )
 {
-	libcerror_error_t *error             = NULL;
-	size_t utf16_string_size            = 0;
-	int result                          = 0;
+	libcerror_error_t *error = NULL;
+	size_t utf16_string_size = 0;
+	int result               = 0;
 
 	/* Test regular cases
 	 */
@@ -1283,9 +1283,9 @@ on_error:
 int evt_test_record_get_utf8_computer_name_size(
      libevt_record_t *record )
 {
-	libcerror_error_t *error             = NULL;
-	size_t utf8_string_size             = 0;
-	int result                          = 0;
+	libcerror_error_t *error = NULL;
+	size_t utf8_string_size  = 0;
+	int result               = 0;
 
 	/* Test regular cases
 	 */
@@ -1487,9 +1487,9 @@ on_error:
 int evt_test_record_get_utf16_computer_name_size(
      libevt_record_t *record )
 {
-	libcerror_error_t *error              = NULL;
-	size_t utf16_string_size             = 0;
-	int result                           = 0;
+	libcerror_error_t *error = NULL;
+	size_t utf16_string_size = 0;
+	int result               = 0;
 
 	/* Test regular cases
 	 */
@@ -1808,9 +1808,9 @@ on_error:
 int evt_test_record_get_utf16_user_security_identifier_size(
      libevt_record_t *record )
 {
-	libcerror_error_t *error             = NULL;
-	size_t utf16_string_size            = 0;
-	int result                          = 0;
+	libcerror_error_t *error = NULL;
+	size_t utf16_string_size = 0;
+	int result               = 0;
 
 	/* Test regular cases
 	 * The test data does not contain a user security identifier
@@ -2717,6 +2717,213 @@ on_error:
 	return( 0 );
 }
 
+/* Tests user security identifier getters when SID is present
+ * Returns 1 if successful or 0 if not
+ */
+int evt_test_record_user_security_identifier_present(
+     void )
+{
+	uint8_t record_data[ 156 ] = {
+		0x9c, 0x00, 0x00, 0x00, 0x4c, 0x66, 0x4c, 0x65, 0x01, 0x00, 0x00, 0x00, 0x79, 0x42, 0xdb, 0x4c,
+		0x79, 0x42, 0xdb, 0x4c, 0xe8, 0x03, 0x00, 0x40, 0x04, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x00, 0x74, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00, 0x68, 0x00, 0x00, 0x00,
+		0x04, 0x00, 0x00, 0x00, 0x90, 0x00, 0x00, 0x00, 0x4c, 0x00, 0x6f, 0x00, 0x61, 0x00, 0x64, 0x00,
+		0x50, 0x00, 0x65, 0x00, 0x72, 0x00, 0x66, 0x00, 0x00, 0x00, 0x57, 0x00, 0x4b, 0x00, 0x53, 0x00,
+		0x2d, 0x00, 0x57, 0x00, 0x49, 0x00, 0x4e, 0x00, 0x58, 0x00, 0x50, 0x00, 0x33, 0x00, 0x32, 0x00,
+		0x42, 0x00, 0x49, 0x00, 0x54, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x05,
+		0x20, 0x00, 0x00, 0x00, 0x52, 0x00, 0x53, 0x00, 0x56, 0x00, 0x50, 0x00, 0x00, 0x00, 0x51, 0x00,
+		0x6f, 0x00, 0x53, 0x00, 0x20, 0x00, 0x52, 0x00, 0x53, 0x00, 0x56, 0x00, 0x50, 0x00, 0x00, 0x00,
+		0x0c, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x9c, 0x00, 0x00, 0x00 };
+
+	uint8_t utf8_string[ 32 ];
+	uint16_t utf16_string[ 32 ];
+
+	libcerror_error_t *error              = NULL;
+	libevt_record_t *record               = NULL;
+	libevt_record_values_t *record_values = NULL;
+	size_t string_size                    = 0;
+	int result                            = 0;
+
+	result = libevt_record_values_initialize(
+	          &record_values,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libevt_record_values_read_event(
+	          record_values,
+	          record_data,
+	          156,
+	          1,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libevt_record_initialize(
+	          &record,
+	          NULL,
+	          NULL,
+	          record_values,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libevt_record_get_utf8_user_security_identifier_size(
+	          record,
+	          &string_size,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EVT_TEST_ASSERT_EQUAL_SIZE(
+	 "string_size",
+	 string_size,
+	 (size_t) 9 );
+
+	result = libevt_record_get_utf8_user_security_identifier_size(
+	          record,
+	          NULL,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libevt_record_get_utf8_user_security_identifier(
+	          record,
+	          utf8_string,
+	          32,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libevt_record_get_utf8_user_security_identifier(
+	          record,
+	          utf8_string,
+	          2,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libevt_record_get_utf16_user_security_identifier_size(
+	          record,
+	          &string_size,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EVT_TEST_ASSERT_EQUAL_SIZE(
+	 "string_size",
+	 string_size,
+	 (size_t) 9 );
+
+	result = libevt_record_get_utf16_user_security_identifier_size(
+	          record,
+	          NULL,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libevt_record_get_utf16_user_security_identifier(
+	          record,
+	          utf16_string,
+	          32,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libevt_record_get_utf16_user_security_identifier(
+	          record,
+	          utf16_string,
+	          2,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libevt_record_free(
+	          &record,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libevt_record_values_free(
+	          &record_values,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( record != NULL )
+	{
+		libevt_record_free(
+		 &record,
+		 NULL );
+	}
+	if( record_values != NULL )
+	{
+		libevt_record_values_free(
+		 &record_values,
+		 NULL );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBEVT_DLL_IMPORT ) */
 
 /* The main program
@@ -2977,6 +3184,10 @@ int main(
 	EVT_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+	EVT_TEST_RUN(
+	 "libevt_record_user_security_identifier_present",
+	 evt_test_record_user_security_identifier_present );
 
 #endif /* defined( __GNUC__ ) && !defined( LIBEVT_DLL_IMPORT ) */
 

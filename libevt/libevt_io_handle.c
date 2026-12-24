@@ -24,8 +24,8 @@
 #include <memory.h>
 #include <types.h>
 
-#include "libevt_debug.h"
 #include "libevt_codepage.h"
+#include "libevt_debug.h"
 #include "libevt_definitions.h"
 #include "libevt_io_handle.h"
 #include "libevt_libbfio.h"
@@ -87,7 +87,7 @@ int libevt_io_handle_initialize(
 		 "%s: unable to create IO handle.",
 		 function );
 
-		goto on_error;
+		return( -1 );
 	}
 	if( memory_set(
 	     *io_handle,
@@ -98,24 +98,19 @@ int libevt_io_handle_initialize(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_MEMORY,
 		 LIBCERROR_MEMORY_ERROR_SET_FAILED,
-		 "%s: unable to clear file.",
+		 "%s: unable to clear IO handle.",
 		 function );
 
-		goto on_error;
-	}
-	( *io_handle )->ascii_codepage = LIBEVT_CODEPAGE_WINDOWS_1252;
-
-	return( 1 );
-
-on_error:
-	if( *io_handle != NULL )
-	{
 		memory_free(
 		 *io_handle );
 
 		*io_handle = NULL;
+
+		return( -1 );
 	}
-	return( -1 );
+	( *io_handle )->ascii_codepage = LIBEVT_CODEPAGE_WINDOWS_1252;
+
+	return( 1 );
 }
 
 /* Frees an IO handle
@@ -465,7 +460,7 @@ int libevt_io_handle_end_of_file_record_scan(
 		return( -1 );
 	}
 	scan_block = (uint8_t *) memory_allocate(
-				  sizeof( uint8_t ) * scan_block_size );
+	                          sizeof( uint8_t ) * scan_block_size );
 
 	if( scan_block == NULL )
 	{
@@ -500,11 +495,11 @@ int libevt_io_handle_end_of_file_record_scan(
 			read_size = scan_block_size;
 		}
 		read_count = libbfio_handle_read_buffer_at_offset(
-			      file_io_handle,
-			      scan_block,
-			      read_size,
-			      file_offset,
-			      error );
+		              file_io_handle,
+		              scan_block,
+		              read_size,
+		              file_offset,
+		              error );
 
 		if( read_count != (ssize_t) read_size )
 		{
@@ -687,7 +682,7 @@ int libevt_io_handle_event_record_scan(
 		return( -1 );
 	}
 	scan_block = (uint8_t *) memory_allocate(
-				  sizeof( uint8_t ) * scan_block_size );
+	                          sizeof( uint8_t ) * scan_block_size );
 
 	if( scan_block == NULL )
 	{
@@ -711,11 +706,11 @@ int libevt_io_handle_event_record_scan(
 			read_size = scan_block_size;
 		}
 		read_count = libbfio_handle_read_buffer_at_offset(
-			      file_io_handle,
-			      scan_block,
-			      read_size,
-			      file_offset,
-			      error );
+		              file_io_handle,
+		              scan_block,
+		              read_size,
+		              file_offset,
+		              error );
 
 		if( read_count != (ssize_t) read_size )
 		{
@@ -772,13 +767,13 @@ int libevt_io_handle_event_record_scan(
 			}
 #endif
 			read_count = libevt_record_values_read_file_io_handle(
-				      record_values,
-				      file_io_handle,
-				      io_handle,
-				      &record_offset,
+			              record_values,
+			              file_io_handle,
+			              io_handle,
+			              &record_offset,
 			              &( io_handle->has_wrapped ),
-				      0,
-				      error );
+			              0,
+			              error );
 
 			if( read_count == -1 )
 			{
@@ -1080,7 +1075,8 @@ int libevt_io_handle_recover_records(
 					 io_handle->file_size );
 				}
 			}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 			if( libevt_io_handle_event_record_scan(
 			     io_handle,
 			     file_io_handle,

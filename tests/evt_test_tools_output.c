@@ -72,6 +72,96 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the evttools_output_copyright_fprint function
+ * Returns 1 if successful or 0 if not
+ */
+int evt_test_tools_output_copyright_fprint(
+      void )
+{
+	FILE *stream = NULL;
+
+	/* Test invocation of function only
+	 */
+	stream = tmpfile();
+
+	evttools_output_copyright_fprint(
+	 NULL );
+
+	evttools_output_copyright_fprint(
+	 stream );
+
+	if( stream != NULL )
+	{
+		fclose(
+		 stream );
+	}
+	return( 1 );
+}
+
+/* Tests the evttools_output_version_fprint function
+ * Returns 1 if successful or 0 if not
+ */
+int evt_test_tools_output_version_fprint(
+      void )
+{
+	FILE *stream = NULL;
+
+	/* Test invocation of function only
+	 */
+	stream = tmpfile();
+
+	evttools_output_version_fprint(
+	 NULL,
+	 "evttest" );
+
+	evttools_output_version_fprint(
+	 stream,
+	 NULL );
+
+	evttools_output_version_fprint(
+	 stream,
+	 "evttest" );
+
+	if( stream != NULL )
+	{
+		fclose(
+		 stream );
+	}
+	return( 1 );
+}
+
+/* Tests the evttools_output_version_detailed_fprint function
+ * Returns 1 if successful or 0 if not
+ */
+int evt_test_tools_output_version_detailed_fprint(
+      void )
+{
+	FILE *stream = NULL;
+
+	/* Test invocation of function only
+	 */
+	stream = tmpfile();
+
+	evttools_output_version_detailed_fprint(
+	 NULL,
+	 "evttest" );
+
+	evttools_output_version_detailed_fprint(
+	 stream,
+	 NULL );
+
+	evttools_output_version_detailed_fprint(
+	 stream,
+	 "evttest" );
+
+	if( stream != NULL )
+	{
+		fclose(
+		 stream );
+	}
+	return( 1 );
+}
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -89,13 +179,19 @@ int main(
 
 	EVT_TEST_RUN(
 	 "evttools_output_initialize",
-	 evt_test_tools_output_initialize )
+	 evt_test_tools_output_initialize );
 
-	/* TODO add tests for evttools_output_copyright_fprint */
+	EVT_TEST_RUN(
+	 "evttools_output_copyright_fprint",
+	 evt_test_tools_output_copyright_fprint );
 
-	/* TODO add tests for evttools_output_version_fprint */
+	EVT_TEST_RUN(
+	 "evttools_output_version_fprint",
+	 evt_test_tools_output_version_fprint );
 
-	/* TODO add tests for evttools_output_version_detailed_fprint */
+	EVT_TEST_RUN(
+	 "evttools_output_version_detailed_fprint",
+	 evt_test_tools_output_version_detailed_fprint );
 
 	return( EXIT_SUCCESS );
 

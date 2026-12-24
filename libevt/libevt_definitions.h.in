@@ -51,16 +51,19 @@
 enum LIBEVT_ACCESS_FLAGS
 {
 	LIBEVT_ACCESS_FLAG_READ					= 0x01,
-/* Reserved: not supported yet */
+	/* Reserved: not supported yet
+	 */
 	LIBEVT_ACCESS_FLAG_WRITE				= 0x02
 };
 
 /* The file access macros
  */
 #define LIBEVT_OPEN_READ					( LIBEVT_ACCESS_FLAG_READ )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBEVT_OPEN_WRITE					( LIBEVT_ACCESS_FLAG_WRITE )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBEVT_OPEN_READ_WRITE					( LIBEVT_ACCESS_FLAG_READ | LIBEVT_ACCESS_FLAG_WRITE )
 
 /* The event type definitions
@@ -84,7 +87,7 @@ enum LIBEVT_FILE_FLAGS
 	LIBEVT_FILE_FLAG_ARCHIVE				= 0x00000008UL
 };
 
-#endif
+#endif /* !defined( HAVE_LOCAL_LIBEVT ) */
 
 /* The IO handle flags
  */
@@ -100,7 +103,7 @@ enum LIBEVT_IO_HANDLE_FLAGS
 enum LIBEVT_RECORD_FLAGS
 {
 	LIBEVT_RECORD_FLAG_NON_MANAGED_FILE_IO_HANDLE		= 0x00,
-	LIBEVT_RECORD_FLAG_MANAGED_FILE_IO_HANDLE		= 0x01,
+	LIBEVT_RECORD_FLAG_MANAGED_FILE_IO_HANDLE		= 0x01
 };
 
 /* The recover scan states
@@ -112,7 +115,7 @@ enum LIBEVT_RECOVER_SCAN_STATES
 	LIBEVT_RECOVER_SCAN_STATE_FOUND_EOF_SIGNATURE2,
 	LIBEVT_RECOVER_SCAN_STATE_FOUND_EOF_SIGNATURE3,
 	LIBEVT_RECOVER_SCAN_STATE_FOUND_EOF_SIGNATURE4,
-	LIBEVT_RECOVER_SCAN_STATE_FOUND_RECORD_SIGNATURE,
+	LIBEVT_RECOVER_SCAN_STATE_FOUND_RECORD_SIGNATURE
 };
 
 #define LIBEVT_MAXIMUM_CACHE_ENTRIES_RECORDS			16

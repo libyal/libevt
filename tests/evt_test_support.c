@@ -207,8 +207,13 @@ int evt_test_check_file_signature(
 {
 	char narrow_source[ 256 ];
 
-	libcerror_error_t *error = NULL;
-	int result               = 0;
+	libcerror_error_t *error        = NULL;
+	int result                      = 0;
+
+#if defined( HAVE_EVT_TEST_MEMORY )
+	int number_of_malloc_fail_tests = 4;
+	int test_number                 = 0;
+#endif
 
 	if( source != NULL )
 	{
@@ -278,35 +283,56 @@ int evt_test_check_file_signature(
 	libcerror_error_free(
 	 &error );
 
+	result = libevt_check_file_signature(
+	          "nonexistent_file.evt",
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
 	if( source != NULL )
 	{
 #if defined( HAVE_EVT_TEST_MEMORY )
 
-		/* Test libevt_check_file_signature with malloc failing in libbfio_file_initialize
-		 */
-		evt_test_malloc_attempts_before_fail = 0;
-
-		result = libevt_check_file_signature(
-		          narrow_source,
-		          &error );
-
-		if( evt_test_malloc_attempts_before_fail != -1 )
+		for( test_number = 0;
+		     test_number < number_of_malloc_fail_tests;
+		     test_number++ )
 		{
-			evt_test_malloc_attempts_before_fail = -1;
-		}
-		else
-		{
-			EVT_TEST_ASSERT_EQUAL_INT(
-			 "result",
-			 result,
-			 -1 );
+			/* Test libevt_check_file_signature with malloc failing
+			 */
+			evt_test_malloc_attempts_before_fail = test_number;
 
-			EVT_TEST_ASSERT_IS_NOT_NULL(
-			 "error",
-			 error );
+			result = libevt_check_file_signature(
+			          narrow_source,
+			          &error );
 
-			libcerror_error_free(
-			 &error );
+			if( evt_test_malloc_attempts_before_fail != -1 )
+			{
+				evt_test_malloc_attempts_before_fail = -1;
+			}
+			else
+			{
+				EVT_TEST_ASSERT_EQUAL_INT(
+				 "result",
+				 result,
+				 -1 );
+
+				EVT_TEST_ASSERT_IS_NOT_NULL(
+				 "error",
+				 error );
+
+				libcerror_error_free(
+				 &error );
+			}
 		}
 #endif /* defined( HAVE_EVT_TEST_MEMORY ) */
 	}
@@ -691,6 +717,73 @@ int evt_test_check_file_signature_file_io_handle(
 	 "result",
 	 result,
 	 0 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test check file signature with unopened memory range handle too small
+	 */
+	result = libbfio_memory_range_initialize(
+	          &file_io_handle,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "file_io_handle",
+	 file_io_handle );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libbfio_memory_range_set(
+	          file_io_handle,
+	          empty_block,
+	          1,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libevt_check_file_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libbfio_handle_free(
+	          &file_io_handle,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "file_io_handle",
+	 file_io_handle );
 
 	EVT_TEST_ASSERT_IS_NULL(
 	 "error",

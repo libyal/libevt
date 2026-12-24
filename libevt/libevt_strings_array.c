@@ -72,7 +72,7 @@ int libevt_strings_array_initialize(
 		 "%s: unable to create strings array.",
 		 function );
 
-		goto on_error;
+		return( -1 );
 	}
 	if( memory_set(
 	     *strings_array,
@@ -86,19 +86,14 @@ int libevt_strings_array_initialize(
 		 "%s: unable to clear strings array.",
 		 function );
 
-		goto on_error;
-	}
-	return( 1 );
-
-on_error:
-	if( *strings_array != NULL )
-	{
 		memory_free(
 		 *strings_array );
 
 		*strings_array = NULL;
+
+		return( -1 );
 	}
-	return( -1 );
+	return( 1 );
 }
 
 /* Frees a strings array

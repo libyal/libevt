@@ -43,6 +43,7 @@ check_SCRIPTS = \
 	pyevt_test_support.py
 
 check_PROGRAMS = \
+	evt_test_debug \
 	evt_test_end_of_file_record \
 	evt_test_error \
 	evt_test_event_record \
@@ -54,16 +55,33 @@ check_PROGRAMS = \
 	evt_test_record_values \
 	evt_test_strings_array \
 	evt_test_support \
-        evt_test_tools_export_handle \
-        evt_test_tools_info_handle \
-        evt_test_tools_log_handle \
-        evt_test_tools_message_handle \
-        evt_test_tools_message_string \
-        evt_test_tools_output \
-        evt_test_tools_path_handle \
-        evt_test_tools_registry_file \
-        evt_test_tools_resource_file \
+	evt_test_tools_evtinput \
+	evt_test_tools_export_handle \
+	evt_test_tools_getopt \
+	evt_test_tools_info_handle \
+	evt_test_tools_log_handle \
+	evt_test_tools_message_handle \
+	evt_test_tools_message_string \
+	evt_test_tools_output \
+	evt_test_tools_path_handle \
+	evt_test_tools_registry_file \
+	evt_test_tools_resource_file \
 	evt_test_tools_signal
+
+evt_test_debug_SOURCES = \
+	evt_test_debug.c \
+	evt_test_libbfio.h \
+	evt_test_libcerror.h \
+	evt_test_libevt.h \
+	evt_test_libfdatetime.h \
+	evt_test_libuna.h \
+	evt_test_macros.h \
+	evt_test_unused.h
+
+evt_test_debug_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	../libevt/libevt.la \
+	@LIBCERROR_LIBADD@
 
 evt_test_end_of_file_record_SOURCES = \
 	evt_test_end_of_file_record.c \
@@ -244,6 +262,16 @@ evt_test_support_LDADD = \
 	../libevt/libevt.la \
 	@LIBCERROR_LIBADD@
 
+evt_test_tools_evtinput_SOURCES = \
+	../evttools/evtinput.c ../evttools/evtinput.h \
+	evt_test_libcerror.h \
+	evt_test_macros.h \
+	evt_test_tools_evtinput.c \
+	evt_test_unused.h
+
+evt_test_tools_evtinput_LDADD = \
+	@LIBCERROR_LIBADD@
+
 evt_test_tools_export_handle_SOURCES = \
 	../evttools/evtinput.c ../evttools/evtinput.h \
 	../evttools/export_handle.c ../evttools/export_handle.h \
@@ -281,6 +309,16 @@ evt_test_tools_export_handle_LDADD = \
 	@LIBCDATA_LIBADD@ \
 	../libevt/libevt.la \
 	@LIBCERROR_LIBADD@
+
+evt_test_tools_getopt_SOURCES = \
+	../evttools/evttools_getopt.c ../evttools/evttools_getopt.h \
+	evt_test_libcerror.h \
+	evt_test_macros.h \
+	evt_test_tools_getopt.c \
+	evt_test_unused.h
+
+evt_test_tools_getopt_LDADD = \
+	@LIBCNOTIFY_LIBADD@
 
 evt_test_tools_info_handle_SOURCES = \
 	../evttools/evtinput.c ../evttools/evtinput.h \

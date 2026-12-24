@@ -138,6 +138,7 @@ stamp-h[1-9]
 /tests/*.tmp
 /tests/atconfig
 /tests/atlocal
+/tests/evt_test_debug
 /tests/evt_test_end_of_file_record
 /tests/evt_test_error
 /tests/evt_test_event_record
@@ -149,7 +150,9 @@ stamp-h[1-9]
 /tests/evt_test_record_values
 /tests/evt_test_strings_array
 /tests/evt_test_support
+/tests/evt_test_tools_evtinput
 /tests/evt_test_tools_export_handle
+/tests/evt_test_tools_getopt
 /tests/evt_test_tools_info_handle
 /tests/evt_test_tools_log_handle
 /tests/evt_test_tools_message_handle

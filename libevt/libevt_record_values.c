@@ -84,7 +84,7 @@ int libevt_record_values_initialize(
 		 "%s: unable to create record values.",
 		 function );
 
-		goto on_error;
+		return( -1 );
 	}
 	if( memory_set(
 	     *record_values,
@@ -98,19 +98,14 @@ int libevt_record_values_initialize(
 		 "%s: unable to clear record values.",
 		 function );
 
-		goto on_error;
-	}
-	return( 1 );
-
-on_error:
-	if( *record_values != NULL )
-	{
 		memory_free(
 		 *record_values );
 
 		*record_values = NULL;
+
+		return( -1 );
 	}
-	return( -1 );
+	return( 1 );
 }
 
 /* Frees record values
@@ -1728,13 +1723,13 @@ int libevt_record_values_read_element_data(
 	file_offset = element_offset;
 
 	read_count = libevt_record_values_read_file_io_handle(
-		      record_values,
-		      file_io_handle,
-		      io_handle,
-		      &file_offset,
-		      &has_wrapped,
-		      0,
-		      error );
+	              record_values,
+	              file_io_handle,
+	              io_handle,
+	              &file_offset,
+	              &has_wrapped,
+	              0,
+	              error );
 
 	if( read_count == -1 )
 	{

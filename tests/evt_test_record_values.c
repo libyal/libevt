@@ -34,6 +34,7 @@
 #include "evt_test_memory.h"
 #include "evt_test_unused.h"
 
+#include "../libevt/libevt_io_handle.h"
 #include "../libevt/libevt_record_values.h"
 
 /* Event record test data containing a complete record
@@ -4755,6 +4756,357 @@ on_error:
 	return( 0 );
 }
 
+/* Tests extra record_values cases (SID present, read_event failures, read_file_io_handle args)
+ * Returns 1 if successful or 0 if not
+ */
+int evt_test_record_values_extra_cases(
+     void )
+{
+	uint8_t record_data[ 156 ] = {
+		0x9c, 0x00, 0x00, 0x00, 0x4c, 0x66, 0x4c, 0x65, 0x01, 0x00, 0x00, 0x00, 0x79, 0x42, 0xdb, 0x4c,
+		0x79, 0x42, 0xdb, 0x4c, 0xe8, 0x03, 0x00, 0x40, 0x04, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x00, 0x74, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00, 0x68, 0x00, 0x00, 0x00,
+		0x04, 0x00, 0x00, 0x00, 0x90, 0x00, 0x00, 0x00, 0x4c, 0x00, 0x6f, 0x00, 0x61, 0x00, 0x64, 0x00,
+		0x50, 0x00, 0x65, 0x00, 0x72, 0x00, 0x66, 0x00, 0x00, 0x00, 0x57, 0x00, 0x4b, 0x00, 0x53, 0x00,
+		0x2d, 0x00, 0x57, 0x00, 0x49, 0x00, 0x4e, 0x00, 0x58, 0x00, 0x50, 0x00, 0x33, 0x00, 0x32, 0x00,
+		0x42, 0x00, 0x49, 0x00, 0x54, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x05,
+		0x20, 0x00, 0x00, 0x00, 0x52, 0x00, 0x53, 0x00, 0x56, 0x00, 0x50, 0x00, 0x00, 0x00, 0x51, 0x00,
+		0x6f, 0x00, 0x53, 0x00, 0x20, 0x00, 0x52, 0x00, 0x53, 0x00, 0x56, 0x00, 0x50, 0x00, 0x00, 0x00,
+		0x0c, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x9c, 0x00, 0x00, 0x00 };
+
+	uint8_t corrupt_record_data[ 160 ];
+	uint8_t utf8_string[ 32 ];
+	uint16_t utf16_string[ 32 ];
+
+	libcerror_error_t *error              = NULL;
+	libevt_io_handle_t *io_handle         = NULL;
+	libevt_record_values_t *record_values = NULL;
+	off64_t file_offset                   = 0;
+	size_t string_size                    = 0;
+	uint8_t has_wrapped                   = 0;
+	int result                            = 0;
+
+	result = libevt_io_handle_initialize(
+	          &io_handle,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libevt_record_values_initialize(
+	          &record_values,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test NULL file_offset and NULL has_wrapped in read_file_io_handle
+	 */
+	result = libevt_record_values_read_file_io_handle(
+	          record_values,
+	          (libbfio_handle_t *) 0x12345678UL,
+	          io_handle,
+	          NULL,
+	          &has_wrapped,
+	          0,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libevt_record_values_read_file_io_handle(
+	          record_values,
+	          (libbfio_handle_t *) 0x12345678UL,
+	          io_handle,
+	          &file_offset,
+	          NULL,
+	          0,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test read_event with valid SID record
+	 */
+	result = libevt_record_values_read_event(
+	          record_values,
+	          record_data,
+	          156,
+	          1,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test user SID getters when SID is present (including error paths)
+	 */
+	result = libevt_record_values_get_utf8_user_security_identifier_size(
+	          record_values,
+	          &string_size,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libevt_record_values_get_utf8_user_security_identifier_size(
+	          record_values,
+	          NULL,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libevt_record_values_get_utf8_user_security_identifier(
+	          record_values,
+	          utf8_string,
+	          32,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libevt_record_values_get_utf8_user_security_identifier(
+	          record_values,
+	          utf8_string,
+	          2,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libevt_record_values_get_utf16_user_security_identifier_size(
+	          record_values,
+	          &string_size,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libevt_record_values_get_utf16_user_security_identifier_size(
+	          record_values,
+	          NULL,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libevt_record_values_get_utf16_user_security_identifier(
+	          record_values,
+	          utf16_string,
+	          32,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libevt_record_values_get_utf16_user_security_identifier(
+	          record_values,
+	          utf16_string,
+	          2,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libevt_record_values_free(
+	          &record_values,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test read_event failure with invalid data and strict_mode mismatches
+	 */
+	result = libevt_record_values_initialize(
+	          &record_values,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libevt_record_values_read_event(
+	          record_values,
+	          record_data,
+	          4,
+	          1,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	if( memory_set(
+	     corrupt_record_data,
+	     0,
+	     sizeof( corrupt_record_data ) ) == NULL )
+	{
+		goto on_error;
+	}
+	if( memory_copy(
+	     corrupt_record_data,
+	     record_data,
+	     156 ) == NULL )
+	{
+		goto on_error;
+	}
+	/* Mismatch between record_data_size (160) and event_record->record_size (156) in strict_mode
+	 */
+	result = libevt_record_values_read_event(
+	          record_values,
+	          corrupt_record_data,
+	          160,
+	          1,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Mismatch between record_size and copy_of_record_size in strict_mode
+	 */
+	corrupt_record_data[ 152 ] = 0x98;
+
+	result = libevt_record_values_read_event(
+	          record_values,
+	          corrupt_record_data,
+	          156,
+	          1,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_EVT_TEST_MEMORY )
+
+	/* Test malloc failure in read_event
+	 */
+	evt_test_malloc_attempts_before_fail = 0;
+
+	result = libevt_record_values_read_event(
+	          record_values,
+	          record_data,
+	          156,
+	          1,
+	          &error );
+
+	if( evt_test_malloc_attempts_before_fail != -1 )
+	{
+		evt_test_malloc_attempts_before_fail = -1;
+	}
+	else
+	{
+		EVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_EVT_TEST_MEMORY ) */
+
+	result = libevt_record_values_free(
+	          &record_values,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libevt_io_handle_free(
+	          &io_handle,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( record_values != NULL )
+	{
+		libevt_record_values_free(
+		 &record_values,
+		 NULL );
+	}
+	if( io_handle != NULL )
+	{
+		libevt_io_handle_free(
+		 &io_handle,
+		 NULL );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBEVT_DLL_IMPORT ) */
 
 /* The main program
@@ -4902,6 +5254,10 @@ int main(
 	 "libevt_record_values_read_element_data",
 	 evt_test_record_values_read_element_data );
 
+	EVT_TEST_RUN(
+	 "libevt_record_values_extra_cases",
+	 evt_test_record_values_extra_cases );
+
 #endif /* defined( __GNUC__ ) && !defined( LIBEVT_DLL_IMPORT ) */
 
 	return( EXIT_SUCCESS );
@@ -4911,6 +5267,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBEVT_DLL_IMPORT ) */
+#endif
 }
 

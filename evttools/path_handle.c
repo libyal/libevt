@@ -74,7 +74,7 @@ int path_handle_initialize(
 		 "%s: unable to create path handle.",
 		 function );
 
-		goto on_error;
+		return( -1 );
 	}
 	if( memory_set(
 	     *path_handle,
@@ -88,19 +88,14 @@ int path_handle_initialize(
 		 "%s: unable to clear path handle.",
 		 function );
 
-		goto on_error;
-	}
-	return( 1 );
-
-on_error:
-	if( *path_handle != NULL )
-	{
 		memory_free(
 		 *path_handle );
 
 		*path_handle = NULL;
+
+		return( -1 );
 	}
-	return( -1 );
+	return( 1 );
 }
 
 /* Frees a path handle
@@ -204,17 +199,6 @@ int path_handle_get_directory_entry_name_by_name_no_case(
 
 		return( -1 );
 	}
-	if( entry_name == NULL )
-	{
-		libcerror_error_set(
-		 error,
-		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
-		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
-		 "%s: invalid entry name.",
-		 function );
-
-		return( -1 );
-	}
 	if( libcdirectory_directory_initialize(
 	     &directory,
 	     error ) != 1 )
@@ -230,14 +214,14 @@ int path_handle_get_directory_entry_name_by_name_no_case(
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libcdirectory_directory_open_wide(
-		  directory,
-		  path,
-		  error );
+	          directory,
+	          path,
+	          error );
 #else
 	result = libcdirectory_directory_open(
-		  directory,
-		  path,
-		  error );
+	          directory,
+	          path,
+	          error );
 #endif
 	if( result != 1 )
 	{
@@ -266,22 +250,22 @@ int path_handle_get_directory_entry_name_by_name_no_case(
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libcdirectory_directory_has_entry_wide(
-		  directory,
-		  directory_entry,
-		  entry_name,
-		  entry_name_size - 1,
-		  entry_type,
-		  LIBCDIRECTORY_COMPARE_FLAG_NO_CASE,
-		  error );
+	          directory,
+	          directory_entry,
+	          entry_name,
+	          entry_name_size - 1,
+	          entry_type,
+	          LIBCDIRECTORY_COMPARE_FLAG_NO_CASE,
+	          error );
 #else
 	result = libcdirectory_directory_has_entry(
-		  directory,
-		  directory_entry,
-		  entry_name,
-		  entry_name_size - 1,
-		  entry_type,
-		  LIBCDIRECTORY_COMPARE_FLAG_NO_CASE,
-		  error );
+	          directory,
+	          directory_entry,
+	          entry_name,
+	          entry_name_size - 1,
+	          entry_type,
+	          LIBCDIRECTORY_COMPARE_FLAG_NO_CASE,
+	          error );
 #endif
 	if( result == -1 )
 	{
@@ -299,14 +283,14 @@ int path_handle_get_directory_entry_name_by_name_no_case(
 	{
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libcdirectory_directory_entry_get_name_wide(
-			  directory_entry,
-			  (wchar_t **) &directory_entry_name,
-			  error );
+		          directory_entry,
+		          (wchar_t **) &directory_entry_name,
+		          error );
 #else
 		result = libcdirectory_directory_entry_get_name(
-			  directory_entry,
-			  (char **) &directory_entry_name,
-			  error );
+		          directory_entry,
+		          (char **) &directory_entry_name,
+		          error );
 #endif
 		if( result != 1 )
 		{
@@ -320,7 +304,7 @@ int path_handle_get_directory_entry_name_by_name_no_case(
 			goto on_error;
 		}
 		directory_entry_name_length = system_string_length(
-					       directory_entry_name );
+		                               directory_entry_name );
 
 		if( ( directory_entry_name_length + 1 ) != entry_name_size )
 		{

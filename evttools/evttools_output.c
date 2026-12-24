@@ -27,9 +27,9 @@
 #include "evttools_i18n.h"
 #include "evttools_libbfio.h"
 #include "evttools_libcerror.h"
+#include "evttools_libevt.h"
 #include "evttools_libfdatetime.h"
 #include "evttools_libfwnt.h"
-#include "evttools_libevt.h"
 #include "evttools_libuna.h"
 #include "evttools_output.h"
 
@@ -130,10 +130,10 @@ void evttools_output_version_fprint(
 	{
 		return;
 	}
-        fprintf(
+	fprintf(
 	 stream,
 	 "%s %s\n\n",
-         program,
+	 program,
 	 LIBEVT_VERSION_STRING );
 }
 
@@ -151,10 +151,10 @@ void evttools_output_version_detailed_fprint(
 	{
 		return;
 	}
-        fprintf(
+	fprintf(
 	 stream,
 	 "%s %s (libevt %s",
-         program,
+	 program,
 	 LIBEVT_VERSION_STRING,
 	 LIBEVT_VERSION_STRING );
 
@@ -178,7 +178,7 @@ void evttools_output_version_detailed_fprint(
 	 ", libfwnt %s",
 	 LIBFWNT_VERSION_STRING );
 
-        fprintf(
+	fprintf(
 	 stream,
 	 ")\n\n" );
 }

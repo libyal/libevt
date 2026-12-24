@@ -74,7 +74,7 @@ int libevt_end_of_file_record_initialize(
 		 "%s: unable to create end-of-file record.",
 		 function );
 
-		goto on_error;
+		return( -1 );
 	}
 	if( memory_set(
 	     *end_of_file_record,
@@ -88,19 +88,14 @@ int libevt_end_of_file_record_initialize(
 		 "%s: unable to clear end-of-file record.",
 		 function );
 
-		goto on_error;
-	}
-	return( 1 );
-
-on_error:
-	if( *end_of_file_record != NULL )
-	{
 		memory_free(
 		 *end_of_file_record );
 
 		*end_of_file_record = NULL;
+
+		return( -1 );
 	}
-	return( -1 );
+	return( 1 );
 }
 
 /* Frees a end-of-file record
@@ -348,7 +343,7 @@ int libevt_end_of_file_record_read_data(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_INPUT,
 		 LIBCERROR_INPUT_ERROR_VALUE_MISMATCH,
-		 "%s: value mismatch for size and copy of size ( %" PRIu32 " != %" PRIu32 " ).\n",
+		 "%s: value mismatch for size and copy of size ( %" PRIu32 " != %" PRIu32 " ).",
 		 function,
 		 size,
 		 copy_of_size );
@@ -361,7 +356,7 @@ int libevt_end_of_file_record_read_data(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_INPUT,
 		 LIBCERROR_INPUT_ERROR_VALUE_MISMATCH,
-		 "%s: record size: %" PRIu32 " does not match known value.\n",
+		 "%s: record size: %" PRIu32 " does not match known value.",
 		 function,
 		 size );
 

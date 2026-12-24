@@ -75,7 +75,7 @@ int libevt_file_header_initialize(
 		 "%s: unable to create file header.",
 		 function );
 
-		goto on_error;
+		return( -1 );
 	}
 	if( memory_set(
 	     *file_header,
@@ -89,19 +89,14 @@ int libevt_file_header_initialize(
 		 "%s: unable to clear file header.",
 		 function );
 
-		goto on_error;
-	}
-	return( 1 );
-
-on_error:
-	if( *file_header != NULL )
-	{
 		memory_free(
 		 *file_header );
 
 		*file_header = NULL;
+
+		return( -1 );
 	}
-	return( -1 );
+	return( 1 );
 }
 
 /* Frees a file header

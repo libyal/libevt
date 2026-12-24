@@ -317,17 +317,17 @@ int libevt_debug_print_security_identifier_value(
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libfwnt_security_identifier_copy_to_utf16_string(
 	          security_identifier,
-		  (uint16_t *) string,
-		  string_size,
-		  0,
-		  error );
+	          (uint16_t *) string,
+	          string_size,
+	          0,
+	          error );
 #else
 	result = libfwnt_security_identifier_copy_to_utf8_string(
 	          security_identifier,
-		  (uint8_t *) string,
-		  string_size,
-		  0,
-		  error );
+	          (uint8_t *) string,
+	          string_size,
+	          0,
+	          error );
 #endif
 	if( result != 1 )
 	{
@@ -409,18 +409,18 @@ int libevt_debug_print_utf16_string_value(
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libuna_utf16_string_size_from_utf16_stream(
-		  byte_stream,
-		  byte_stream_size,
-		  byte_order,
-		  &string_size,
-		  error );
+	          byte_stream,
+	          byte_stream_size,
+	          byte_order,
+	          &string_size,
+	          error );
 #else
 	result = libuna_utf8_string_size_from_utf16_stream(
-		  byte_stream,
-		  byte_stream_size,
-		  byte_order,
-		  &string_size,
-		  error );
+	          byte_stream,
+	          byte_stream_size,
+	          byte_order,
+	          &string_size,
+	          error );
 #endif
 	if( result != 1 )
 	{
@@ -461,20 +461,20 @@ int libevt_debug_print_utf16_string_value(
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libuna_utf16_string_copy_from_utf16_stream(
-		  (libuna_utf16_character_t *) string,
-		  string_size,
-		  byte_stream,
-		  byte_stream_size,
-		  byte_order,
-		  error );
+	          (libuna_utf16_character_t *) string,
+	          string_size,
+	          byte_stream,
+	          byte_stream_size,
+	          byte_order,
+	          error );
 #else
 	result = libuna_utf8_string_copy_from_utf16_stream(
-		  (libuna_utf8_character_t *) string,
-		  string_size,
-		  byte_stream,
-		  byte_stream_size,
-		  byte_order,
-		  error );
+	          (libuna_utf8_character_t *) string,
+	          string_size,
+	          byte_stream,
+	          byte_stream_size,
+	          byte_order,
+	          error );
 #endif
 	if( result != 1 )
 	{

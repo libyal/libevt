@@ -273,6 +273,261 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the message_string_get_from_message_table_resource function
+ * Returns 1 if successful or 0 if not
+ */
+int evt_test_tools_message_string_get_from_message_table_resource(
+      void )
+{
+	uint8_t message_table_data[ 40 ] = {
+		/* Number of blocks = 1
+		 */
+		0x01, 0x00, 0x00, 0x00,
+		/* Block: low_id = 1, high_id = 1, offset = 16
+		 */
+		0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00,
+		/* Entry: length = 24, flags = 1 (UTF-16), string = "Test\r\n\0" + padding
+		 */
+		0x18, 0x00, 0x01, 0x00,
+		0x54, 0x00, 0x65, 0x00, 0x73, 0x00, 0x74, 0x00,
+		0x0d, 0x00, 0x0a, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x00 };
+
+	libcerror_error_t *error                                = NULL;
+	libwrc_message_table_resource_t *message_table_resource = NULL;
+	message_string_t *message_string                        = NULL;
+	int result                                              = 0;
+
+	/* Test error cases
+	 */
+	result = message_string_get_from_message_table_resource(
+	          NULL,
+	          NULL,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = message_string_initialize(
+	          &message_string,
+	          1,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "message_string",
+	 message_string );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = message_string_get_from_message_table_resource(
+	          message_string,
+	          NULL,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases with empty message table
+	 */
+	result = libwrc_message_table_resource_initialize(
+	          &message_table_resource,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "message_table_resource",
+	 message_table_resource );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = message_string_get_from_message_table_resource(
+	          message_string,
+	          message_table_resource,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases with populated message table
+	 */
+	result = libwrc_message_table_resource_read(
+	          message_table_resource,
+	          message_table_data,
+	          sizeof( message_table_data ),
+	          LIBWRC_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+#if defined( HAVE_EVT_TEST_MEMORY )
+
+	/* Test malloc failure in message_string_get_from_message_table_resource
+	 */
+	evt_test_malloc_attempts_before_fail = 0;
+
+	result = message_string_get_from_message_table_resource(
+	          message_string,
+	          message_table_resource,
+	          &error );
+
+	if( evt_test_malloc_attempts_before_fail != -1 )
+	{
+		evt_test_malloc_attempts_before_fail = -1;
+	}
+	else
+	{
+		EVT_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		EVT_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_EVT_TEST_MEMORY ) */
+
+	result = message_string_get_from_message_table_resource(
+	          message_string,
+	          message_table_resource,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "message_string->string",
+	 message_string->string );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error case when string is already set
+	 */
+	result = message_string_get_from_message_table_resource(
+	          message_string,
+	          message_table_resource,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = message_string_free(
+	          &message_string,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "message_string",
+	 message_string );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libwrc_message_table_resource_free(
+	          &message_table_resource,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "message_table_resource",
+	 message_table_resource );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( message_table_resource != NULL )
+	{
+		libwrc_message_table_resource_free(
+		 &message_table_resource,
+		 NULL );
+	}
+	if( message_string != NULL )
+	{
+		message_string_free(
+		 &message_string,
+		 NULL );
+	}
+	return( 0 );
+}
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -295,6 +550,10 @@ int main(
 	EVT_TEST_RUN(
 	 "message_string_free",
 	 evt_test_tools_message_string_free );
+
+	EVT_TEST_RUN(
+	 "message_string_get_from_message_table_resource",
+	 evt_test_tools_message_string_get_from_message_table_resource );
 
 	return( EXIT_SUCCESS );
 

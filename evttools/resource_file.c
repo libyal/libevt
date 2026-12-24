@@ -769,7 +769,8 @@ int resource_file_get_message_table_resource(
 	if( number_of_resource_items != 1 )
 	{
 		libcnotify_printf(
-		 "%s: found more than 1 resource item." );
+		 "%s: found more than 1 resource item.\n",
+		 function );
 	}
 #endif
 	if( libwrc_resource_get_item_by_index(
@@ -871,6 +872,19 @@ int resource_file_get_message_table_resource(
 	}
 	if( resource_sub_item == NULL )
 	{
+		if( libwrc_resource_item_free(
+		     &resource_item,
+		     error ) != 1 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_FINALIZE_FAILED,
+			 "%s: unable to free resource item: 0.",
+			 function );
+
+			goto on_error;
+		}
 		if( libwrc_resource_free(
 		     &resource,
 		     error ) != 1 )
@@ -957,7 +971,8 @@ int resource_file_get_message_table_resource(
 
 		goto on_error;
 	}
-/* TODO add support for ascii codepage */
+	/* TODO add support for ascii codepage
+	 */
 	if( libwrc_message_table_resource_read(
 	     safe_message_table_resource,
 	     resource_data,
@@ -1429,7 +1444,8 @@ int resource_file_get_mui_resource(
 	if( number_of_resource_items != 1 )
 	{
 		libcnotify_printf(
-		 "%s: found more than 1 resource item." );
+		 "%s: found more than 1 resource item.\n",
+		 function );
 	}
 #endif
 	if( libwrc_resource_get_item_by_index(
@@ -1531,6 +1547,19 @@ int resource_file_get_mui_resource(
 	}
 	if( resource_sub_item == NULL )
 	{
+		if( libwrc_resource_item_free(
+		     &resource_item,
+		     error ) != 1 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_FINALIZE_FAILED,
+			 "%s: unable to free resource item: 0.",
+			 function );
+
+			goto on_error;
+		}
 		if( libwrc_resource_free(
 		     &resource,
 		     error ) != 1 )
@@ -1877,7 +1906,8 @@ int resource_file_get_wevt_manifest(
 	if( number_of_resource_items != 1 )
 	{
 		libcnotify_printf(
-		 "%s: found more than 1 resource item." );
+		 "%s: found more than 1 resource item.\n",
+		 function );
 	}
 #endif
 	if( libwrc_resource_get_item_by_index(
@@ -1979,6 +2009,19 @@ int resource_file_get_wevt_manifest(
 	}
 	if( resource_sub_item == NULL )
 	{
+		if( libwrc_resource_item_free(
+		     &resource_item,
+		     error ) != 1 )
+		{
+			libcerror_error_set(
+			 error,
+			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+			 LIBCERROR_RUNTIME_ERROR_FINALIZE_FAILED,
+			 "%s: unable to free resource item: 0.",
+			 function );
+
+			goto on_error;
+		}
 		if( libwrc_resource_free(
 		     &resource,
 		     error ) != 1 )
@@ -2288,10 +2331,10 @@ int resource_file_get_event(
 	else if( result != 0 )
 	{
 		result = libfwevt_provider_get_event_by_identifier(
-			  *provider,
-			  event_identifier,
-			  event,
-			  error );
+		          *provider,
+		          event_identifier,
+		          event,
+		          error );
 
 		if( result == -1 )
 		{
@@ -2412,10 +2455,10 @@ int resource_file_get_template_definition(
 	if( template_offset != 0 )
 	{
 		result = libfwevt_provider_get_template_by_offset(
-			  safe_provider,
-			  template_offset,
-			  template_definition,
-			  error );
+		          safe_provider,
+		          template_offset,
+		          template_definition,
+		          error );
 
 		if( result == -1 )
 		{

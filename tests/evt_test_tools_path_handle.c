@@ -22,6 +22,7 @@
 #include <common.h>
 #include <file_stream.h>
 #include <memory.h>
+#include <system_string.h>
 #include <types.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
@@ -33,6 +34,7 @@
 #include "evt_test_memory.h"
 #include "evt_test_unused.h"
 
+#include "../evttools/evttools_libcdirectory.h"
 #include "../evttools/path_handle.h"
 
 /* Tests the path_handle_initialize function
@@ -268,6 +270,299 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the path_handle_get_directory_entry_name_by_name_no_case function
+ * Returns 1 if successful or 0 if not
+ */
+int evt_test_tools_path_handle_get_directory_entry_name_by_name_no_case(
+      void )
+{
+	system_character_t entry_name[ 32 ] = { 0 };
+
+	FILE *file_stream             = NULL;
+	libcerror_error_t *error      = NULL;
+	path_handle_t *path_handle    = NULL;
+	int result                    = 0;
+
+#if defined( HAVE_EVT_TEST_MEMORY )
+	int test_number               = 0;
+#endif
+
+	/* Test error cases
+	 */
+	result = path_handle_get_directory_entry_name_by_name_no_case(
+	          NULL,
+	          _SYSTEM_STRING( "." ),
+	          1,
+	          entry_name,
+	          sizeof( entry_name ) / sizeof( system_character_t ),
+	          LIBCDIRECTORY_ENTRY_TYPE_FILE,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = path_handle_initialize(
+	          &path_handle,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "path_handle",
+	 path_handle );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = path_handle_get_directory_entry_name_by_name_no_case(
+	          path_handle,
+	          _SYSTEM_STRING( "." ),
+	          (size_t) -1,
+	          entry_name,
+	          sizeof( entry_name ) / sizeof( system_character_t ),
+	          LIBCDIRECTORY_ENTRY_TYPE_FILE,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = path_handle_get_directory_entry_name_by_name_no_case(
+	          path_handle,
+	          _SYSTEM_STRING( "." ),
+	          1,
+	          NULL,
+	          sizeof( entry_name ) / sizeof( system_character_t ),
+	          LIBCDIRECTORY_ENTRY_TYPE_FILE,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = path_handle_get_directory_entry_name_by_name_no_case(
+	          path_handle,
+	          _SYSTEM_STRING( "." ),
+	          1,
+	          entry_name,
+	          (size_t) -1,
+	          LIBCDIRECTORY_ENTRY_TYPE_FILE,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test nonexistent directory
+	 */
+	result = path_handle_get_directory_entry_name_by_name_no_case(
+	          path_handle,
+	          _SYSTEM_STRING( "nonexistent_evt_test_dir_12345" ),
+	          30,
+	          entry_name,
+	          8,
+	          LIBCDIRECTORY_ENTRY_TYPE_FILE,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test regular cases: not found
+	 */
+	result = path_handle_get_directory_entry_name_by_name_no_case(
+	          path_handle,
+	          _SYSTEM_STRING( "." ),
+	          1,
+	          entry_name,
+	          8,
+	          LIBCDIRECTORY_ENTRY_TYPE_FILE,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test regular cases: case-insensitive match on temporary file
+	 */
+	file_stream = fopen(
+	               "evt_test_path_case.tmp",
+	               "wb" );
+
+	EVT_TEST_ASSERT_IS_NOT_NULL(
+	 "file_stream",
+	 file_stream );
+
+	fclose(
+	 file_stream );
+
+	file_stream = NULL;
+
+	if( system_string_copy(
+	     entry_name,
+	     _SYSTEM_STRING( "EVT_TEST_PATH_CASE.TMP" ),
+	     23 ) == NULL )
+	{
+		goto on_error;
+	}
+	result = path_handle_get_directory_entry_name_by_name_no_case(
+	          path_handle,
+	          _SYSTEM_STRING( "." ),
+	          1,
+	          entry_name,
+	          23,
+	          LIBCDIRECTORY_ENTRY_TYPE_FILE,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+#if defined( HAVE_EVT_TEST_MEMORY )
+
+	for( test_number = 0;
+	     test_number < 4;
+	     test_number++ )
+	{
+		if( system_string_copy(
+		     entry_name,
+		     _SYSTEM_STRING( "EVT_TEST_PATH_CASE.TMP" ),
+		     23 ) == NULL )
+		{
+			goto on_error;
+		}
+		evt_test_malloc_attempts_before_fail = test_number;
+
+		result = path_handle_get_directory_entry_name_by_name_no_case(
+		          path_handle,
+		          _SYSTEM_STRING( "." ),
+		          1,
+		          entry_name,
+		          23,
+		          LIBCDIRECTORY_ENTRY_TYPE_FILE,
+		          &error );
+
+		if( evt_test_malloc_attempts_before_fail != -1 )
+		{
+			evt_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			EVT_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			EVT_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#endif /* defined( HAVE_EVT_TEST_MEMORY ) */
+
+	remove(
+	 "evt_test_path_case.tmp" );
+
+	result = path_handle_free(
+	          &path_handle,
+	          &error );
+
+	EVT_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "path_handle",
+	 path_handle );
+
+	EVT_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( file_stream != NULL )
+	{
+		fclose(
+		 file_stream );
+	}
+	remove(
+	 "evt_test_path_case.tmp" );
+
+	if( path_handle != NULL )
+	{
+		path_handle_free(
+		 &path_handle,
+		 NULL );
+	}
+	return( 0 );
+}
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -290,6 +585,10 @@ int main(
 	EVT_TEST_RUN(
 	 "path_handle_free",
 	 evt_test_tools_path_handle_free );
+
+	EVT_TEST_RUN(
+	 "path_handle_get_directory_entry_name_by_name_no_case",
+	 evt_test_tools_path_handle_get_directory_entry_name_by_name_no_case );
 
 	return( EXIT_SUCCESS );
 

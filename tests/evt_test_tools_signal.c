@@ -75,7 +75,8 @@ on_error:
 
 #if defined( _MSC_VER )
 
-	/* TODO add tests for evttools_signal_initialize_memory_debug */
+	/* TODO add tests for evttools_signal_initialize_memory_debug
+	 */
 
 #endif /* defined( _MSC_VER ) */
 
@@ -187,11 +188,12 @@ int main(
 
 	EVT_TEST_RUN(
 	 "evttools_signal_handler",
-	 evt_test_tools_signal_handler )
+	 evt_test_tools_signal_handler );
 
 #if defined( _MSC_VER )
 
-	/* TODO add tests for evttools_signal_initialize_memory_debug */
+	/* TODO add tests for evttools_signal_initialize_memory_debug
+	 */
 
 #endif /* defined( _MSC_VER ) */
 
@@ -199,11 +201,11 @@ int main(
 
 	EVT_TEST_RUN(
 	 "evttools_signal_attach",
-	 evt_test_tools_signal_attach )
+	 evt_test_tools_signal_attach );
 
 	EVT_TEST_RUN(
 	 "evttools_signal_detach",
-	 evt_test_tools_signal_detach )
+	 evt_test_tools_signal_detach );
 
 	return( EXIT_SUCCESS );
 

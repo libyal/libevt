@@ -81,7 +81,7 @@ int log_handle_initialize(
 		 "%s: unable to create log handle.",
 		 function );
 
-		goto on_error;
+		return( -1 );
 	}
 	if( memory_set(
 	     *log_handle,
@@ -95,19 +95,14 @@ int log_handle_initialize(
 		 "%s: unable to clear log handle.",
 		 function );
 
-		goto on_error;
-	}
-	return( 1 );
-
-on_error:
-	if( *log_handle != NULL )
-	{
 		memory_free(
 		 *log_handle );
 
 		*log_handle = NULL;
+
+		return( -1 );
 	}
-	return( -1 );
+	return( 1 );
 }
 
 /* Frees a log handle
