@@ -516,6 +516,7 @@ void evttools_getopt_usage_fprint(
 }
 
 /* Determines the getopt options string
+ * Returns 1 if successful or -1 on error
  */
 int evttools_getopt_get_options_string(
      const evttools_option_t *options,
@@ -523,9 +524,9 @@ int evttools_getopt_get_options_string(
      system_character_t *options_string,
      size_t options_string_size )
 {
-	const evttools_option_t *option  = NULL;
-	size_t options_string_index      = 0;
-	int option_index                 = 0;
+	const evttools_option_t *option = NULL;
+	size_t options_string_index     = 0;
+	int option_index                = 0;
 
 	if( options == NULL )
 	{

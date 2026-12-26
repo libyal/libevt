@@ -1,5 +1,5 @@
 /*
- * Libfdatetime wrapper for testing
+ * The libfdatetime header wrapper
  *
  * Copyright (C) 2011-2026, Joachim Metz <joachim.metz@gmail.com>
  *
@@ -53,3 +53,4 @@
 #endif /* defined( HAVE_LOCAL_LIBFDATETIME ) */
 
 #endif /* !defined( _EVT_TEST_LIBFDATETIME_H ) */
+

@@ -12,8 +12,10 @@ MSVSCPP_FILES = \
 	evt_test_strings_array/evt_test_strings_array.vcproj \
 	evt_test_support/evt_test_support.vcproj \
 	evt_test_tools_evtinput/evt_test_tools_evtinput.vcproj \
+	evt_test_tools_export_handle/evt_test_tools_export_handle.vcproj \
 	evt_test_tools_getopt/evt_test_tools_getopt.vcproj \
 	evt_test_tools_info_handle/evt_test_tools_info_handle.vcproj \
+	evt_test_tools_log_handle/evt_test_tools_log_handle.vcproj \
 	evt_test_tools_message_handle/evt_test_tools_message_handle.vcproj \
 	evt_test_tools_message_string/evt_test_tools_message_string.vcproj \
 	evt_test_tools_output/evt_test_tools_output.vcproj \
